@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audible Speed Calculator — Daily Commute &amp; Listening Schedule Planner</title>
+  <meta name="description" content="Calculate how long your Audible audiobook will take at 1.2x, 1.5x, 1.75x, or 2x speed and estimate your exact finish date based on daily listening minutes.">
+  <link rel="canonical" href="https://0x-wen.github.io/AI-SEO/audible-speed-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page-mode="speed">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Loan Deadline</a>
+        <a href="audible-speed-calculator.html" aria-current="page">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">For Audible Listeners &amp; Commuters</span>
+      <h1>Audible Speed Calculator &amp; Finish Date Planner</h1>
+      <p class="hero-sub">Long epic fantasy or non-fiction audiobooks can run 20 to 45+ hours. Test how Audible's custom playback speed steps shrink your commute backlog and pick a realistic target completion date.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Audible speed calculator">
+      <div class="card">
+        <h2>Audible Book Duration &amp; Daily Routine</h2>
+        <div class="field-group">
+          <label class="field-label" for="hours">Book or Remaining Time</label>
+          <div class="hms-grid">
+            <div class="input-box">
+              <label for="hours">Hours</label>
+              <input type="number" id="hours" min="0" max="999" value="24">
+            </div>
+            <div class="input-box">
+              <label for="minutes">Minutes</label>
+              <input type="number" id="minutes" min="0" max="59" value="0">
+            </div>
+            <div class="input-box">
+              <label for="seconds">Seconds</label>
+              <input type="number" id="seconds" min="0" max="59" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="speed-header">
+            <label class="field-label" for="speed-slider" style="margin-bottom:0;">Audible Narration Speed</label>
+            <span class="speed-badge" id="speed-display">1.35x</span>
+          </div>
+          <input type="range" id="speed-slider" min="0.5" max="3.0" step="0.05" value="1.35">
+          <div class="pill-row">
+            <button type="button" class="pill-btn" data-speed-preset="1.15">1.15x</button>
+            <button type="button" class="pill-btn" data-speed-preset="1.25">1.25x</button>
+            <button type="button" class="pill-btn active" data-speed-preset="1.35">1.35x</button>
+            <button type="button" class="pill-btn" data-speed-preset="1.5">1.5x</button>
+            <button type="button" class="pill-btn" data-speed-preset="1.75">1.75x</button>
+            <button type="button" class="pill-btn" data-speed-preset="2.0">2.0x</button>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="daily-minutes">Daily Commute / Listening Time (Minutes)</label>
+          <input type="number" id="daily-minutes" min="1" max="1440" value="60">
+        </div>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>Audible Schedule Summary</h2>
+        <div class="result-primary">
+          <div class="result-kicker">Adjusted Book Runtime</div>
+          <div class="result-value" id="result-time">17h 46m 40s</div>
+          <p class="hint" style="margin:0;">Projected finish date: <strong id="result-date">—</strong></p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile good">
+            <div class="stat-label">Time Saved</div>
+            <div class="stat-num" id="result-saved">6h 13m 20s</div>
+          </div>
+          <div class="stat-tile good">
+            <div class="stat-label">Speed Boost Savings</div>
+            <div class="stat-num" id="result-percent">25.9%</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Days to Complete</div>
+            <div class="stat-num" id="result-days">17.8 days</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Library Hold?</div>
+            <div class="stat-num"><a href="libby-loan-speed-calculator.html">Libby Planner &rarr;</a></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">How Audible Credits &amp; Listening Speed Interact</h2>
+      <p>If you listen for 60 minutes per workday, raising your speed on a 24-hour title from <strong>1.0x to 1.35x</strong> saves over 6 hours — turning a full month of commuting into roughly 3.5 weeks. Many Audible listeners keep a different sweet spot by narrator accent: slower, theatrical narrators work smoothly at 1.4x–1.7x, while dense technical books stay crisp around 1.15x–1.25x.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Playback Speed</th>
+              <th>Adjusted Runtime</th>
+              <th>Time Saved</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">Independent listener calculator; not affiliated with Amazon or Audible.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

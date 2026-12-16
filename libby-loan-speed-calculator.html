@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libby Loan Speed Calculator — Finish Your Library Audiobook Before It Expires</title>
+  <meta name="description" content="Calculate the exact playback speed needed to finish a Libby or OverDrive library audiobook before your 7, 14, or 21-day loan expires.">
+  <link rel="canonical" href="https://0x-wen.github.io/AI-SEO/libby-loan-speed-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Libby Loan Speed Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Reverse deadline calculator for library audiobook loans. Enter remaining book hours, days left until due date, and daily listening minutes to get your required playback speed.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body data-page-mode="libby">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html" aria-current="page">Libby Loan Deadline</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Reverse Deadline Mode · Library Loans</span>
+      <h1>Libby Loan Speed Calculator</h1>
+      <p class="hero-sub">Popular library holds often have long waitlists if your loan expires early. Enter your remaining audio time, days left on your loan, and daily listening minutes to find the exact speed required to finish on time.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Libby deadline calculator">
+      <div class="card">
+        <h2>Your Loan Deadline Details</h2>
+        <div class="field-group">
+          <label class="field-label" for="libby-hours">Remaining Audiobook Time</label>
+          <div class="hms-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="input-box">
+              <label for="libby-hours">Hours Left</label>
+              <input type="number" id="libby-hours" min="0" max="999" value="11">
+            </div>
+            <div class="input-box">
+              <label for="libby-minutes">Minutes Left</label>
+              <input type="number" id="libby-minutes" min="0" max="59" value="15">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="libby-days">Days Remaining Before Loan Auto-Returns</label>
+          <input type="number" id="libby-days" min="1" max="90" value="5">
+          <p class="hint">Most library loans on Libby last 7, 14, or 21 days.</p>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="libby-daily-minutes">Minutes You Can Listen Per Day</label>
+          <input type="number" id="libby-daily-minutes" min="5" max="1440" value="90">
+        </div>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>Required Playback Speed</h2>
+        <div class="result-primary">
+          <div class="result-kicker">Minimum Speed Needed</div>
+          <div class="result-value" id="libby-required-speed">1.50x</div>
+          <p class="hint" style="margin:0;">Comfort rating: <strong id="libby-status">Brisk but clear</strong></p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Total Listening Budget</div>
+            <div class="stat-num" id="libby-available-time">7h 30m</div>
+          </div>
+          <div class="stat-tile good">
+            <div class="stat-label">Daily Need at 1.5x</div>
+            <div class="stat-num" id="libby-extra-minutes">90 min/day</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">How All Playback Speeds Perform Against Your Book</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Playback Speed</th>
+              <th>Time Needed to Finish</th>
+              <th>Time Saved vs 1.0x</th>
+            </tr>
+          </thead>
+          <tbody id="libby-comparison-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">Tips for Beating a Tight Library Hold Deadline</h2>
+      <ul>
+        <li><strong>Step up gradually:</strong> Going straight from 1.0x to 2.0x feels unnatural. Jump to 1.25x for 10 minutes, then bump to 1.5x or 1.65x once your ear adapts to the narrator's cadence.</li>
+        <li><strong>Use the 1.5x daily budget metric above:</strong> If the required speed exceeds 2.0x, adding just 20 extra minutes during chores or walking usually drops the required speed back into a comfortable zone.</li>
+        <li><strong>Track remaining chapters:</strong> Save your current position on the main <a href="index.html">Audiobook Speed Calculator</a> so you can recheck pace mid-week.</li>
+      </ul>
+      <p class="hint">Independent utility for public library &amp; Libby audiobook listeners; not affiliated with OverDrive or Libby.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

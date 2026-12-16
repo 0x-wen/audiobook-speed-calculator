@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playback Speed Calculator — Video, YouTube, Podcast &amp; Audio Time</title>
+  <meta name="description" content="Calculate playback speed time for YouTube videos, online courses, lectures, and podcasts across 1.25x, 1.5x, 1.75x, and 2.0x speeds. Sum multiple items at once.">
+  <link rel="canonical" href="https://0x-wen.github.io/AI-SEO/playback-speed-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Playback Speed Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Free playback speed calculator for YouTube videos, course lectures, and podcast playlists. Add multiple items and compute total duration at 1.25x to 3.0x speed.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body data-page-mode="podcast">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html" aria-current="page">Playback Speed</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">YouTube · Lectures · Podcasts</span>
+      <h1>Playback Speed Calculator</h1>
+      <p class="hero-sub">Calculate watch or listening time for a single video or stack multiple lectures and podcast episodes together to see total runtime at 1.25x, 1.5x, 1.75x, or 2.0x playback speed.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Playback speed calculator">
+      <div class="card">
+        <h2>Video, Lecture &amp; Podcast Queue</h2>
+        <div class="episode-list" id="episode-list"></div>
+        <button type="button" class="btn btn-secondary" id="add-episode-btn">+ Add Another Video / Episode</button>
+
+        <div class="field-group" style="margin-top:20px; margin-bottom:0;">
+          <div class="speed-header">
+            <label class="field-label" for="podcast-speed" style="margin-bottom:0;">Playback Speed</label>
+            <span class="speed-badge" id="podcast-speed-display">1.5x</span>
+          </div>
+          <input type="range" id="podcast-speed" min="0.5" max="3.0" step="0.05" value="1.5">
+          <div class="pill-row">
+            <button type="button" class="pill-btn" data-queue-preset="1.25">1.25x</button>
+            <button type="button" class="pill-btn active" data-queue-preset="1.5">1.5x</button>
+            <button type="button" class="pill-btn" data-queue-preset="1.75">1.75x</button>
+            <button type="button" class="pill-btn" data-queue-preset="2.0">2.0x</button>
+            <button type="button" class="pill-btn" data-queue-preset="2.5">2.5x</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>Adjusted Playback Time</h2>
+        <div class="result-primary">
+          <div class="result-kicker">Total Time at Selected Speed</div>
+          <div class="result-value" id="podcast-adjusted-total">1h 47m 50s</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Original Total (1.0x)</div>
+            <div class="stat-num" id="podcast-original-total">2h 41m 45s</div>
+          </div>
+          <div class="stat-tile good">
+            <div class="stat-label">Time Saved</div>
+            <div class="stat-num" id="podcast-saved-total">53m 55s</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">How to Calculate Video &amp; Audio Time at Any Playback Speed</h2>
+      <p>To find the adjusted watch time for a YouTube playlist, recorded class, or podcast queue, add up all durations in minutes and seconds, then divide by the playback speed multiplier. For example, 3 hours of recorded lectures at <strong>1.5x</strong> takes <strong>2 hours</strong>, saving 1 full hour.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="audiobook-percentage-calculator.html">Percentage Calculator</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

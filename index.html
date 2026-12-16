@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audiobook Speed Calculator — Listening Time &amp; Time Saved Planner</title>
+  <meta name="description" content="Calculate exact audiobook listening time, hours saved, and target finish dates across 1.25x, 1.5x, 1.75x, 2x, and custom playback speeds for Audible, Libby, and Spotify.">
+  <link rel="canonical" href="https://0x-wen.github.io/AI-SEO/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Audiobook Speed Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Free online audiobook speed calculator to convert playback hours and minutes across 0.75x to 3.0x speed, calculate time saved, and track book progress.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long does a 10 hour audiobook take at 1.5x speed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 10-hour audiobook at 1.5x playback speed takes 6 hours and 40 minutes, saving 3 hours and 20 minutes (33.3% of the original length)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate audiobook speed without decimal errors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Convert hours and minutes into total minutes first rather than treating 10 hours 30 minutes as 10.30. For example, 10h 30m equals 630 minutes; divided by 1.5 equals 420 minutes, or 7 hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What speed do I need to finish a Libby loan before it expires?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply your remaining days by your daily listening minutes to get your available minutes, then divide the remaining audiobook minutes by your available minutes to find the minimum speed."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page-mode="speed">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Loan Deadline</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Instant HH:MM:SS Listening Planner</span>
+      <h1>Audiobook Speed Calculator</h1>
+      <p class="hero-sub">Enter your remaining book length in hours and minutes (no decimal math mistakes), adjust playback speed from 0.5x to 3.0x, see exact time saved, and save your active books locally.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Audiobook speed calculator tool">
+      <div class="card">
+        <h2>Book Length &amp; Playback Speed</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="hours">Original Audiobook Length</label>
+          <div class="hms-grid">
+            <div class="input-box">
+              <label for="hours">Hours</label>
+              <input type="number" id="hours" min="0" max="999" value="10">
+            </div>
+            <div class="input-box">
+              <label for="minutes">Minutes</label>
+              <input type="number" id="minutes" min="0" max="59" value="30">
+            </div>
+            <div class="input-box">
+              <label for="seconds">Seconds</label>
+              <input type="number" id="seconds" min="0" max="59" value="0">
+            </div>
+          </div>
+          <p class="hint">Tip: 10 hours 30 minutes is automatically handled as 630 minutes, not 10.30.</p>
+        </div>
+
+        <div class="field-group">
+          <div class="speed-header">
+            <label class="field-label" for="speed-slider" style="margin-bottom:0;">Playback Speed</label>
+            <span class="speed-badge" id="speed-display">1.5x</span>
+          </div>
+          <input type="range" id="speed-slider" min="0.5" max="3.0" step="0.05" value="1.5">
+          <div class="pill-row" role="group" aria-label="Quick speed presets">
+            <button type="button" class="pill-btn" data-speed-preset="1.0">1.0x</button>
+            <button type="button" class="pill-btn" data-speed-preset="1.15">1.15x</button>
+            <button type="button" class="pill-btn" data-speed-preset="1.25">1.25x</button>
+            <button type="button" class="pill-btn active" data-speed-preset="1.5">1.5x</button>
+            <button type="button" class="pill-btn" data-speed-preset="1.75">1.75x</button>
+            <button type="button" class="pill-btn" data-speed-preset="2.0">2.0x</button>
+            <button type="button" class="pill-btn" data-speed-preset="2.5">2.5x</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="daily-minutes">Daily Listening Budget (Minutes / Day)</label>
+          <input type="number" id="daily-minutes" min="1" max="1440" value="45">
+          <p class="hint">Used to estimate your finish date based on commute or bedtime reading habits.</p>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="book-title">Save to Your Local Book Shelf (Optional)</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="book-title" placeholder="e.g., Project Hail Mary (Ch. 4 left)" style="flex:1; min-width:200px;">
+            <button type="button" class="btn" id="save-book-btn">Save Progress</button>
+          </div>
+          <ul class="shelf-list" id="shelf-list"></ul>
+        </div>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>Adjusted Listening Time</h2>
+        <div class="result-primary">
+          <div class="result-kicker">Actual Time Needed</div>
+          <div class="result-value" id="result-time">7h 0m 0s</div>
+          <p class="hint" style="margin:0;">Estimated finish date: <strong id="result-date">—</strong></p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-tile good">
+            <div class="stat-label">Time Saved</div>
+            <div class="stat-num" id="result-saved">3h 30m 0s</div>
+          </div>
+          <div class="stat-tile good">
+            <div class="stat-label">Reduction</div>
+            <div class="stat-num" id="result-percent">33.3%</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Days to Finish</div>
+            <div class="stat-num" id="result-days">9.3 days</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Next Step</div>
+            <div class="stat-num"><a href="libby-loan-speed-calculator.html">Have a deadline? &rarr;</a></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">Speed Comparison Table for Your Book</h2>
+      <p class="hint" style="margin-top:0;">Compare how small bumps (like 1.25x vs 1.5x or 1.75x) change your total listening duration.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Playback Speed</th>
+              <th>New Listening Time</th>
+              <th>Time Saved vs 1.0x</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2 class="section-title">Specialized Listening &amp; Audiobook Calculator Tools</h2>
+      <div class="card-grid-3">
+        <article class="tool-link-card">
+          <div>
+            <h3>Libby Loan Speed Calculator</h3>
+            <p>Library hold expiring in 4 days? Enter remaining days and daily minutes to find the exact speed required before auto-return.</p>
+          </div>
+          <a class="btn btn-secondary" href="libby-loan-speed-calculator.html">Open Libby Calculator</a>
+        </article>
+        <article class="tool-link-card">
+          <div>
+            <h3>Audible Daily Commute Planner</h3>
+            <p>Plan multi-book listening schedules around your daily drive or workout minutes and compare narration speeds.</p>
+          </div>
+          <a class="btn btn-secondary" href="audible-speed-calculator.html">Open Audible Planner</a>
+        </article>
+        <article class="tool-link-card">
+          <div>
+            <h3>Playback Speed Calculator</h3>
+            <p>Calculate watch or listening time for YouTube videos, course lectures, and podcast playlists at 1.25x to 3.0x speed.</p>
+          </div>
+          <a class="btn btn-secondary" href="playback-speed-calculator.html">Open Playback Calculator</a>
+        </article>
+        <article class="tool-link-card">
+          <div>
+            <h3>Audiobook Percentage Calculator</h3>
+            <p>Convert hours listened into an exact completion percentage for Goodreads or StoryGraph plus remaining time.</p>
+          </div>
+          <a class="btn btn-secondary" href="audiobook-percentage-calculator.html">Open % Calculator</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">How the Audiobook Calculator Formula Works</h2>
+      <p>Mental math often fails with audiobooks because time is base-60 while playback multipliers are base-10. Treating <strong>10 hours 30 minutes</strong> as <code>10.3</code> causes an 18-minute error before you even divide. This audiobook calculator converts your duration cleanly into total seconds first:</p>
+      <p><code>Adjusted Time = (Hours &times; 3600 + Minutes &times; 60 + Seconds) &divide; Playback Speed</code></p>
+      <p>For example, a 12-hour audiobook equals 720 minutes. At <strong>1.5x speed</strong>, <code>720 &divide; 1.5 = 480 minutes</code>, which is exactly <strong>8 hours</strong> — saving you 4 full hours (33.3%). At <strong>1.25x speed</strong>, <code>720 &divide; 1.25 = 576 minutes</code>, or <strong>9 hours 36 minutes</strong>.</p>
+    </section>
+
+    <section class="content-section card faq-list">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <details open>
+        <summary>How long does a 10 hour audiobook take at 1.5x speed?</summary>
+        <p>A 10-hour audiobook at 1.5x speed takes <strong>6 hours and 40 minutes</strong>, saving you 3 hours and 20 minutes.</p>
+      </details>
+      <details>
+        <summary>What is the best audiobook speed without losing comprehension?</summary>
+        <p>Most listeners start at <strong>1.15x to 1.25x</strong> for dense non-fiction or complex fantasy names, and move to <strong>1.5x–1.75x</strong> for fast-paced thrillers or slower narrators.</p>
+      </details>
+      <details>
+        <summary>Does Audible or Libby let me save custom speeds?</summary>
+        <p>Yes. Audible and Libby both support fine-grained playback speed sliders (typically 0.5x to 3.0x or 3.5x in 0.05x/0.1x steps), matching the 0.05x increments in this calculator.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>AudiobookSpeedCalc</strong> — Fast, privacy-first browser utilities for audiobook &amp; podcast listeners. Everything runs locally in your browser.
+      </div>
+      <div class="footer-links">
+        <a href="1-5x-speed-calculator.html">1.5x Speed Chart</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

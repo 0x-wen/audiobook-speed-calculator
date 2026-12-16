@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.5x Speed Calculator &amp; Quick Audiobook Reference Chart (1.25x, 1.5x, 2x)</title>
+  <meta name="description" content="Instantly convert audio or video length at 1.5x speed, plus quick-lookup charts for 1.25x, 1.5x, 1.75x, and 2.0x playback speeds.">
+  <link rel="canonical" href="https://0x-wen.github.io/AI-SEO/1-5x-speed-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page-mode="speed">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Loan Deadline</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html" aria-current="page">1.5x Chart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Quick Ratio Lookup · 33.3% Time Saved</span>
+      <h1>1.5x Speed Calculator &amp; Common Duration Chart</h1>
+      <p class="hero-sub">At 1.5x playback speed, every 3 minutes of original audio takes 2 minutes to listen to — cutting total listening time by exactly one-third (33.3%).</p>
+    </section>
+
+    <section class="calc-layout" aria-label="1.5x speed converter">
+      <div class="card">
+        <h2>Convert Any Audio or Video at 1.5x</h2>
+        <div class="field-group">
+          <label class="field-label" for="hours">Original Length</label>
+          <div class="hms-grid">
+            <div class="input-box">
+              <label for="hours">Hours</label>
+              <input type="number" id="hours" min="0" max="999" value="10">
+            </div>
+            <div class="input-box">
+              <label for="minutes">Minutes</label>
+              <input type="number" id="minutes" min="0" max="59" value="0">
+            </div>
+            <div class="input-box">
+              <label for="seconds">Seconds</label>
+              <input type="number" id="seconds" min="0" max="59" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <div class="speed-header">
+            <label class="field-label" for="speed-slider" style="margin-bottom:0;">Preset Speed (Default 1.5x)</label>
+            <span class="speed-badge" id="speed-display">1.5x</span>
+          </div>
+          <input type="range" id="speed-slider" min="0.5" max="3.0" step="0.05" value="1.5">
+          <div class="pill-row">
+            <button type="button" class="pill-btn" data-speed-preset="1.25">1.25x (20% off)</button>
+            <button type="button" class="pill-btn active" data-speed-preset="1.5">1.5x (33.3% off)</button>
+            <button type="button" class="pill-btn" data-speed-preset="1.75">1.75x (42.9% off)</button>
+            <button type="button" class="pill-btn" data-speed-preset="2.0">2.0x (50% off)</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>Converted Duration</h2>
+        <div class="result-primary">
+          <div class="result-kicker">Listening Time</div>
+          <div class="result-value" id="result-time">6h 40m 0s</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile good">
+            <div class="stat-label">Time Saved</div>
+            <div class="stat-num" id="result-saved">3h 20m 0s</div>
+          </div>
+          <div class="stat-tile good">
+            <div class="stat-label">Percent Faster</div>
+            <div class="stat-num" id="result-percent">33.3%</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">Quick Reference Chart for Common Book Lengths</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Original Length</th>
+              <th>At 1.25x (-20%)</th>
+              <th>At 1.5x (-33.3%)</th>
+              <th>At 1.75x (-42.9%)</th>
+              <th>At 2.0x (-50%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 Hour</td><td>48m</td><td>40m</td><td>34m 17s</td><td>30m</td></tr>
+            <tr><td>3 Hours</td><td>2h 24m</td><td>2h 0m</td><td>1h 42m 51s</td><td>1h 30m</td></tr>
+            <tr><td>5 Hours</td><td>4h 0m</td><td>3h 20m</td><td>2h 51m 26s</td><td>2h 30m</td></tr>
+            <tr><td>8 Hours</td><td>6h 24m</td><td>5h 20m</td><td>4h 34m 17s</td><td>4h 0m</td></tr>
+            <tr><td>10 Hours</td><td>8h 0m</td><td>6h 40m</td><td>5h 42m 51s</td><td>5h 0m</td></tr>
+            <tr><td>12 Hours</td><td>9h 36m</td><td>8h 0m</td><td>6h 51m 26s</td><td>6h 0m</td></tr>
+            <tr><td>15 Hours</td><td>12h 0m</td><td>10h 0m</td><td>8h 34m 17s</td><td>7h 30m</td></tr>
+            <tr><td>20 Hours</td><td>16h 0m</td><td>13h 20m</td><td>11h 25m 43s</td><td>10h 0m</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
