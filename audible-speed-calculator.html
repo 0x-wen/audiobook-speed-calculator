@@ -16,7 +16,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audible Speed Calculator — Daily Commute &amp; Listening Schedule Planner</title>
+  <title>Audible Speed Calculator — Daily Listening &amp; Finish Planner</title>
   <meta name="description" content="Calculate how long your Audible audiobook will take at 1.2x, 1.5x, 1.75x, or 2x speed and estimate your exact finish date based on daily listening minutes.">
   <link rel="canonical" href="https://audiobookcalc.com/audible-speed-calculator.html">
   <link rel="stylesheet" href="styles.css">
@@ -24,9 +24,9 @@
 <body data-page-mode="speed">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <a class="brand" href="/">Audiobook<span>SpeedCalc</span></a>
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="index.html">Speed Calculator</a>
+        <a href="/">Speed Calculator</a>
         <a href="libby-loan-speed-calculator.html">Libby Loan Deadline</a>
         <a href="audible-speed-calculator.html" aria-current="page">Audible Planner</a>
         <a href="playback-speed-calculator.html">Playback Speed</a>
@@ -139,14 +139,37 @@
       </div>
       <p class="hint">Independent listener calculator; not affiliated with Amazon or Audible.</p>
     </section>
+
+    <section class="content-section card faq-list">
+      <h2 class="section-title">Audible Listening Speed FAQ</h2>
+      <p>Use the formula <code>Adjusted Hours = Book Hours &divide; Speed</code>, then divide by your daily commute minutes to forecast your exact finish date.</p>
+      <details open>
+        <summary>What is the best playback speed for Audible books?</summary>
+        <p>Most Audible listeners start at <strong>1.2x or 1.25x</strong> and settle around <strong>1.4x–1.6x</strong> for non-fiction or memoirs. Fiction with multiple character voices or British/regional accents often sounds best at 1.15x–1.35x.</p>
+      </details>
+      <details>
+        <summary>How long does a 20-hour Audible book take at 1.5x speed?</summary>
+        <p>A 20-hour audiobook played at <strong>1.5x</strong> takes <strong>13 hours and 20 minutes</strong>, saving 6 hours and 40 minutes. At 45 minutes per day, you will finish it in 18 days instead of 27 days.</p>
+      </details>
+      <details>
+        <summary>Does Audible adjust the &ldquo;Time Left&rdquo; display when I change speed?</summary>
+        <p>Audible displays remaining time at 1.0x in some views and speed-adjusted time in the player depending on app version. Entering your remaining 1.0x duration here always gives you the exact adjusted runtime and finish date.</p>
+      </details>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
+        <a href="/">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Loan</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="reading-time-calculator.html">Reading Time</a>
+        <a href="spotify-audiobook-hours-calculator.html">Spotify 15h</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -154,5 +177,52 @@
   </footer>
 
   <script src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Audible Speed Calculator & Finish Date Planner",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Calculate how long an Audible audiobook takes at custom playback speeds and estimate your exact finish date from daily listening minutes.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best playback speed for Audible books?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Audible listeners start at 1.2x or 1.25x and settle around 1.4x to 1.6x for non-fiction, while dramatic fiction often sounds best at 1.15x to 1.35x."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a 20-hour Audible book take at 1.5x speed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 20-hour audiobook played at 1.5x takes 13 hours and 20 minutes, saving 6 hours and 40 minutes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Audible adjust the Time Left display when I change speed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depending on app version, Audible may show 1.0x remaining time in the library view. Entering your remaining 1.0x hours here gives the exact adjusted runtime and finish date."
+        }
+      }
+    ]
+  }
+  </script>
 </body>
 </html>

@@ -24,9 +24,9 @@
 <body data-page-mode="percentage">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <a class="brand" href="/">Audiobook<span>SpeedCalc</span></a>
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="index.html">Speed Calculator</a>
+        <a href="/">Speed Calculator</a>
         <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
         <a href="audible-speed-calculator.html">Audible Planner</a>
         <a href="playback-speed-calculator.html">Playback Speed</a>
@@ -103,9 +103,21 @@
       </aside>
     </section>
 
-    <section class="content-section card">
+    <section class="content-section card faq-list">
       <h2 class="section-title">Why Use an Audiobook Percentage Calculator?</h2>
-      <p>Apps like Goodreads and StoryGraph let you log reading progress as a percentage, while Audible and Libby show elapsed or remaining hours and minutes. Converting <code>6h 15m out of 14h 40m</code> into a clean percentage takes seconds here without manual base-60 math.</p>
+      <p>Apps like Goodreads and StoryGraph let you log reading progress as a percentage, while Audible and Libby show elapsed or remaining hours and minutes. Converting <code>6h 15m out of 14h 40m</code> into a clean percentage takes seconds here using the formula <code>% Complete = (Listened Minutes &divide; Total Minutes) &times; 100</code>.</p>
+      <details open>
+        <summary>How do I calculate audiobook percentage for Goodreads?</summary>
+        <p>Convert both your listened time and total book length into minutes, then divide listened minutes by total minutes and multiply by 100. For example, <strong>6h 0m</strong> out of <strong>15h 0m</strong> is <code>360 &divide; 900 = 40%</code>.</p>
+      </details>
+      <details>
+        <summary>Does playback speed change my completion percentage?</summary>
+        <p>No—<strong>50% of a book is still 50%</strong> regardless of whether you listen at 1.0x or 1.75x. However, faster playback reduces the <em>real-world hours remaining</em> to finish the rest of the book.</p>
+      </details>
+      <details>
+        <summary>What if my app only shows time remaining instead of time listened?</summary>
+        <p>Subtract the remaining time from the total length (or toggle the mode above) to get your exact elapsed progress percentage and speed-adjusted time left.</p>
+      </details>
     </section>
   </main>
 
@@ -113,8 +125,14 @@
     <div class="container footer-grid">
       <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
+        <a href="/">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Loan</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
         <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="reading-time-calculator.html">Reading Time</a>
+        <a href="spotify-audiobook-hours-calculator.html">Spotify 15h</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -122,5 +140,52 @@
   </footer>
 
   <script src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Audiobook Percentage Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Calculate audiobook completion percentage for Goodreads or StoryGraph and see remaining time at any playback speed.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate audiobook percentage for Goodreads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Convert listened time and total book length into minutes, divide listened minutes by total minutes, and multiply by 100."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does playback speed change my completion percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Completion percentage depends only on the book position, while playback speed reduces the real-world time required to finish the remaining portion."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my app only shows time remaining instead of time listened?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Subtract the remaining duration from the total audiobook runtime to find your elapsed time and completion percentage."
+        }
+      }
+    ]
+  }
+  </script>
 </body>
 </html>

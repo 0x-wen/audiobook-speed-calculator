@@ -16,7 +16,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1.5x Speed Calculator &amp; Quick Audiobook Reference Chart (1.25x, 1.5x, 2x)</title>
+  <title>1.5x Speed Calculator &amp; Audiobook Duration Chart</title>
   <meta name="description" content="Instantly convert audio or video length at 1.5x speed, plus quick-lookup charts for 1.25x, 1.5x, 1.75x, and 2.0x playback speeds.">
   <link rel="canonical" href="https://audiobookcalc.com/1-5x-speed-calculator.html">
   <link rel="stylesheet" href="styles.css">
@@ -24,9 +24,9 @@
 <body data-page-mode="speed">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <a class="brand" href="/">Audiobook<span>SpeedCalc</span></a>
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="index.html">Speed Calculator</a>
+        <a href="/">Speed Calculator</a>
         <a href="libby-loan-speed-calculator.html">Libby Loan Deadline</a>
         <a href="audible-speed-calculator.html">Audible Planner</a>
         <a href="playback-speed-calculator.html">Playback Speed</a>
@@ -124,14 +124,37 @@
         </table>
       </div>
     </section>
+
+    <section class="content-section card faq-list">
+      <h2 class="section-title">1.5x Speed Formula &amp; FAQ</h2>
+      <p>To calculate any duration at <strong>1.5x speed</strong>, convert hours and minutes to total minutes and divide by <code>1.5</code> (or multiply by <code>2/3</code>). That cuts your total listening time by exactly <strong>33.3%</strong>—for example, a 12-hour audiobook finishes in 8 hours.</p>
+      <details open>
+        <summary>How much time does 1.5x speed save on a 10-hour audiobook?</summary>
+        <p>At 1.5x speed, a 10-hour (600-minute) audiobook takes <strong>6 hours and 40 minutes</strong>, saving you <strong>3 hours and 20 minutes</strong>.</p>
+      </details>
+      <details>
+        <summary>Is 1.5x speed too fast for audiobooks?</summary>
+        <p>For most listeners, <strong>1.25x to 1.5x</strong> is the natural sweet spot. Narrators typically speak at 150–165 words per minute, so 1.5x (~230–245 WPM) feels similar to silent reading speed without distorting the voice.</p>
+      </details>
+      <details>
+        <summary>How do I convert 10 hours 30 minutes at 1.5x without decimal mistakes?</summary>
+        <p>Never enter <code>10.30</code> into a standard calculator—30 minutes is <code>0.5</code> hours, not <code>0.3</code>. Convert 10h 30m to <strong>630 minutes</strong>, divide by <code>1.5</code> to get <strong>420 minutes</strong>, which is exactly <strong>7 hours</strong>.</p>
+      </details>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
+        <a href="/">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Loan</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="reading-time-calculator.html">Reading Time</a>
+        <a href="spotify-audiobook-hours-calculator.html">Spotify 15h</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -139,5 +162,52 @@
   </footer>
 
   <script src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "1.5x Speed Calculator & Audiobook Duration Chart",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Convert audio or video length at 1.5x speed and compare 1.25x, 1.5x, 1.75x, and 2.0x playback durations.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much time does 1.5x speed save on a 10-hour audiobook?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 1.5x speed, a 10-hour audiobook takes 6 hours and 40 minutes, saving you 3 hours and 20 minutes (33.3%)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is 1.5x speed too fast for audiobooks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most listeners, 1.25x to 1.5x is comfortable because narrators speak at 150 to 165 WPM, so 1.5x matches average silent reading pace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert 10 hours 30 minutes at 1.5x without decimal mistakes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Convert 10h 30m into 630 total minutes rather than entering 10.30, then divide by 1.5 to get 420 minutes (exactly 7 hours)."
+        }
+      }
+    ]
+  }
+  </script>
 </body>
 </html>

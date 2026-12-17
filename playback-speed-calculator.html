@@ -16,8 +16,8 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Playback Speed Calculator — Video, YouTube, Podcast &amp; Audio Time</title>
-  <meta name="description" content="Calculate playback speed time for YouTube videos, online courses, lectures, and podcasts across 1.25x, 1.5x, 1.75x, and 2.0x speeds. Sum multiple items at once.">
+  <title>Playback Speed Calculator — Video, Podcast &amp; Audio Time</title>
+  <meta name="description" content="Calculate playback speed time for YouTube videos, courses, lectures, and podcasts across 1.25x–2.0x speeds. Sum multiple items at once." />
   <link rel="canonical" href="https://audiobookcalc.com/playback-speed-calculator.html">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -39,9 +39,9 @@
 <body data-page-mode="podcast">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <a class="brand" href="/">Audiobook<span>SpeedCalc</span></a>
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="index.html">Speed Calculator</a>
+        <a href="/">Speed Calculator</a>
         <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
         <a href="audible-speed-calculator.html">Audible Planner</a>
         <a href="playback-speed-calculator.html" aria-current="page">Playback Speed</a>
@@ -99,9 +99,21 @@
       </aside>
     </section>
 
-    <section class="content-section card">
+    <section class="content-section card faq-list">
       <h2 class="section-title">How to Calculate Video &amp; Audio Time at Any Playback Speed</h2>
-      <p>To find the adjusted watch time for a YouTube playlist, recorded class, or podcast queue, add up all durations in minutes and seconds, then divide by the playback speed multiplier. For example, 3 hours of recorded lectures at <strong>1.5x</strong> takes <strong>2 hours</strong>, saving 1 full hour.</p>
+      <p>To find the adjusted watch time for a YouTube playlist, recorded class, or podcast queue, add up all durations in minutes and seconds, then divide by the playback speed multiplier: <code>Adjusted Time = Total Duration &divide; Speed</code>. For example, 3 hours of recorded lectures at <strong>1.5x</strong> takes <strong>2 hours</strong>, saving 1 full hour.</p>
+      <details open>
+        <summary>How much time do you save watching a 2-hour lecture at 1.5x or 2x?</summary>
+        <p>At <strong>1.5x</strong>, a 2-hour (120-minute) lecture takes <strong>1 hour and 20 minutes</strong> (saving 40 minutes). At <strong>2.0x</strong>, it takes exactly <strong>1 hour</strong> (saving 60 minutes).</p>
+      </details>
+      <details>
+        <summary>Can I sum multiple YouTube videos or podcast episodes at once?</summary>
+        <p>Yes—paste or add multiple durations in the queue above to sum the entire playlist first, then see the combined watch time and minutes saved at your chosen speed.</p>
+      </details>
+      <details>
+        <summary>What playback speed is best for online courses and podcasts?</summary>
+        <p><strong>1.25x–1.5x</strong> works well for dense tutorials and technical lectures, while conversational podcasts are often easy to follow at <strong>1.5x–1.75x</strong>.</p>
+      </details>
     </section>
   </main>
 
@@ -109,8 +121,14 @@
     <div class="container footer-grid">
       <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="audiobook-percentage-calculator.html">Percentage Calculator</a>
+        <a href="/">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Loan</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="reading-time-calculator.html">Reading Time</a>
+        <a href="spotify-audiobook-hours-calculator.html">Spotify 15h</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -118,5 +136,37 @@
   </footer>
 
   <script src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much time do you save watching a 2-hour lecture at 1.5x or 2x?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 1.5x, a 2-hour lecture takes 1 hour and 20 minutes (saving 40 minutes). At 2.0x, it takes 1 hour (saving 60 minutes)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I sum multiple YouTube videos or podcast episodes at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Add multiple episode or video durations in the queue to calculate the combined original runtime, adjusted playback time, and total minutes saved."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What playback speed is best for online courses and podcasts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1.25x to 1.5x is ideal for dense technical lectures, while conversational podcasts are typically comfortable at 1.5x to 1.75x."
+        }
+      }
+    ]
+  }
+  </script>
 </body>
 </html>
