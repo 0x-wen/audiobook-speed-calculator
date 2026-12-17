@@ -506,3 +506,37 @@ tr.highlight-row {
   flex-wrap: wrap;
   gap: 16px;
 }
+
+/* Affiliate / Listener Tip Banner */
+.listener-cta {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.listener-cta-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  flex: 1;
+  min-width: 210px;
+}
+
+.listener-cta-text strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.listener-cta .btn {
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
