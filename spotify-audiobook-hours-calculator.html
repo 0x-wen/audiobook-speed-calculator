@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRY757RMKT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WRY757RMKT');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Does Spotify Calculate Audiobook Hours? — 15-Hour Limit Planner</title>
+  <meta name="description" content="Understand how Spotify Premium calculates your 15-hour monthly audiobook allowance. Check if 1.5x speed saves quota and plan which books fit inside 15 hours.">
+  <link rel="canonical" href="https://audiobookcalc.com/spotify-audiobook-hours-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Spotify Audiobook Hours Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Plan your Spotify Premium 15-hour monthly audiobook allowance, see how playback speed affects real wall-clock time versus quota deduction, and calculate remaining hours.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Spotify calculate audiobook hours?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Spotify deducts listening time from your 15-hour monthly Premium allowance based on the original 1.0x duration of the audio played, not your sped-up wall-clock time. Listening to a 15-hour book at 1.5x takes 10 real hours, but still uses all 15 hours of your monthly quota."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does replaying chapters on Spotify count toward the 15-hour limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every minute of audiobook audio you stream—including rewinding or re-listening—counts against your 15-hour monthly allowance."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page-mode="spotify">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="reading-time-calculator.html">Reading Time</a>
+        <a href="spotify-audiobook-hours-calculator.html" aria-current="page">Spotify 15h</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Spotify Premium · 15-Hour Monthly Quota</span>
+      <h1>Spotify Audiobook Hours Calculator</h1>
+      <p class="hero-sub">Spotify Premium includes 15 hours of audiobook listening per billing cycle — deducted by <strong>original 1.0x book length</strong>, even when you listen at 1.5x or 2.0x. Check how much quota your next book will consume.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Spotify audiobook hours calculator">
+      <div class="card">
+        <h2>Your Monthly Quota &amp; Book Length</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="sp-quota-left">Spotify Hours Left This Month</label>
+          <div class="hms-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="input-box">
+              <label for="sp-quota-left">Hours Left</label>
+              <input type="number" id="sp-quota-left" min="0" max="100" value="15">
+            </div>
+            <div class="input-box">
+              <label for="sp-quota-mins">Minutes Left</label>
+              <input type="number" id="sp-quota-mins" min="0" max="59" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sp-book-hours">Book Length (1.0x Listed Runtime)</label>
+          <div class="hms-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="input-box">
+              <label for="sp-book-hours">Book Hours</label>
+              <input type="number" id="sp-book-hours" min="0" max="999" value="18">
+            </div>
+            <div class="input-box">
+              <label for="sp-book-mins">Book Minutes</label>
+              <input type="number" id="sp-book-mins" min="0" max="59" value="30">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <div class="speed-header">
+            <label class="field-label" for="sp-speed" style="margin-bottom:0;">Your Playback Speed</label>
+            <span class="speed-badge" id="sp-speed-display">1.5x</span>
+          </div>
+          <input type="range" id="sp-speed" min="0.5" max="3.0" step="0.05" value="1.5">
+        </div>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>Spotify Quota Impact</h2>
+        <div class="result-primary">
+          <div class="result-kicker">Quota Status</div>
+          <div class="result-value" id="sp-shortfall">3h 30m short</div>
+          <p class="hint" style="margin:0;" id="sp-note">You will hit your 15h cap before finishing this book.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Quota Deducted (1.0x)</div>
+            <div class="stat-num" id="sp-deducted">18h 30m</div>
+          </div>
+          <div class="stat-tile good">
+            <div class="stat-label">Real Time at Speed</div>
+            <div class="stat-num" id="sp-real-time">12h 20m</div>
+          </div>
+        </div>
+
+        <div class="listener-cta" data-affiliate-slot="audible-trial">
+          <div class="listener-cta-text">
+            <strong>Book longer than 15 hours?</strong>
+            Use an Audible 30-day free trial to keep long titles with no monthly hour cap.
+          </div>
+          <a class="btn btn-secondary" href="https://www.audible.com/ep/FreeTrial" target="_blank" rel="sponsored noopener noreferrer">Try Audible Free</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-section card faq-list">
+      <h2 class="section-title">How Does Spotify Calculate Audiobook Hours?</h2>
+      <p>Spotify tracks audiobook consumption against the <strong>original audiobook timestamps</strong> you play, rather than real-world minutes elapsed. If you listen to a 15-hour book at <strong>1.5x speed</strong>, your ears only spend <strong>10 real hours</strong>, but Spotify still deducts the full <strong>15 hours</strong> from your monthly allowance.</p>
+      <details open>
+        <summary>Does listening at 2x speed save Spotify audiobook hours?</summary>
+        <p>No. Speeding up playback saves your personal time, not your Spotify quota. Only shorter books (under 15 hours) or switching to Libby/Audible for 20+ hour titles avoids running out mid-book.</p>
+      </details>
+      <details>
+        <summary>Does rewinding or re-listening count twice?</summary>
+        <p>Yes. Replaying chapters or falling asleep with the timer off consumes additional quota minutes from your monthly pool.</p>
+      </details>
+      <p class="hint">Independent listener calculator; not affiliated with Spotify AB.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
+      <div class="footer-links">
+        <a href="index.html">Speed Calculator</a>
+        <a href="reading-time-calculator.html">Reading Time</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

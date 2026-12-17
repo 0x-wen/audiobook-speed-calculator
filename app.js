@@ -405,6 +405,98 @@
     update();
   }
 
+  function initReadingTimeCalculator() {
+    const wordsEl = document.getElementById("rt-words");
+    const textEl = document.getElementById("rt-text");
+    const wpmSlider = document.getElementById("rt-wpm");
+    const wpmDisplay = document.getElementById("rt-wpm-display");
+    const resTimeEl = document.getElementById("rt-result-time");
+    const pagesEl = document.getElementById("rt-pages");
+    const aloudEl = document.getElementById("rt-aloud-time");
+    const audio15xEl = document.getElementById("rt-audio-15x");
+    const presetButtons = document.querySelectorAll("[data-wpm-preset]");
+
+    if (!wordsEl || !wpmSlider) return;
+
+    function update() {
+      const words = clampNonNegative(wordsEl.value);
+      const wpm = Math.max(40, Number(wpmSlider.value) || 238);
+      const readSeconds = Math.round((words / wpm) * 60);
+      const aloudSeconds = Math.round((words / 130) * 60);
+      const audio15xSeconds = Math.round((words / 240) * 60);
+
+      if (wpmDisplay) wpmDisplay.textContent = `${wpm} WPM`;
+      if (resTimeEl) resTimeEl.textContent = formatDuration(readSeconds);
+      if (pagesEl) pagesEl.textContent = `${(words / 275).toFixed(1)} pages`;
+      if (aloudEl) aloudEl.textContent = formatDuration(aloudSeconds);
+      if (audio15xEl) audio15xEl.textContent = formatDuration(audio15xSeconds);
+
+      presetButtons.forEach((btn) => {
+        const val = Number(btn.getAttribute("data-wpm-preset"));
+        btn.classList.toggle("active", val === wpm);
+      });
+    }
+
+    if (textEl) {
+      textEl.addEventListener("input", () => {
+        const trimmed = textEl.value.trim();
+        const count = trimmed ? trimmed.split(/\s+/).length : 0;
+        wordsEl.value = count;
+        update();
+      });
+    }
+    wordsEl.addEventListener("input", update);
+    wpmSlider.addEventListener("input", update);
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        wpmSlider.value = btn.getAttribute("data-wpm-preset");
+        update();
+      });
+    });
+
+    update();
+  }
+
+  function initSpotifyHoursCalculator() {
+    const qHoursEl = document.getElementById("sp-quota-left");
+    const qMinsEl = document.getElementById("sp-quota-mins");
+    const bHoursEl = document.getElementById("sp-book-hours");
+    const bMinsEl = document.getElementById("sp-book-mins");
+    const speedSlider = document.getElementById("sp-speed");
+    const speedDisplay = document.getElementById("sp-speed-display");
+    const shortfallEl = document.getElementById("sp-shortfall");
+    const noteEl = document.getElementById("sp-note");
+    const deductedEl = document.getElementById("sp-deducted");
+    const realTimeEl = document.getElementById("sp-real-time");
+
+    if (!qHoursEl || !bHoursEl || !speedSlider) return;
+
+    function update() {
+      const quotaSecs = toSeconds(qHoursEl.value, qMinsEl.value, 0);
+      const bookSecs = toSeconds(bHoursEl.value, bMinsEl.value, 0);
+      const speed = Number(speedSlider.value) || 1;
+      const realSecs = Math.round(bookSecs / Math.max(0.25, speed));
+      const diff = quotaSecs - bookSecs;
+
+      if (speedDisplay) speedDisplay.textContent = `${speed.toFixed(2).replace(/0$/, "")}x`;
+      if (deductedEl) deductedEl.textContent = formatDuration(bookSecs, false);
+      if (realTimeEl) realTimeEl.textContent = formatDuration(realSecs, false);
+
+      if (diff >= 0) {
+        if (shortfallEl) shortfallEl.textContent = `${formatDuration(diff, false)} left`;
+        if (noteEl) noteEl.textContent = "This book fits completely inside your remaining Spotify monthly quota.";
+      } else {
+        if (shortfallEl) shortfallEl.textContent = `${formatDuration(Math.abs(diff), false)} short`;
+        if (noteEl) noteEl.textContent = "You will hit your 15h cap before finishing this book (speeding up does not save Spotify quota).";
+      }
+    }
+
+    [qHoursEl, qMinsEl, bHoursEl, bMinsEl, speedSlider].forEach((el) => {
+      el.addEventListener("input", update);
+    });
+    update();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const mode = document.body.getAttribute("data-page-mode") || "speed";
     if (mode === "libby") {
@@ -413,6 +505,10 @@
       initPodcastQueueCalculator();
     } else if (mode === "percentage") {
       initPercentageCalculator();
+    } else if (mode === "reading") {
+      initReadingTimeCalculator();
+    } else if (mode === "spotify") {
+      initSpotifyHoursCalculator();
     } else {
       initStandardSpeedCalculator();
     }

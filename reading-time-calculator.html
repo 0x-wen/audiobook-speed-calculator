@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRY757RMKT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WRY757RMKT');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Time Calculator — Estimate Read Time by Word Count (WPM)</title>
+  <meta name="description" content="Free reading time calculator and read time estimator. Paste text or enter a word count to calculate silent reading time, speaking time, and compare with audiobook speed.">
+  <link rel="canonical" href="https://audiobookcalc.com/reading-time-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reading Time Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Calculate silent reading time and speaking time from word count or pasted text across slow, average, and fast WPM speeds.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long does it take to read 1,000 words?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At an average adult silent reading speed of 238 words per minute (WPM), 1,000 words take about 4 minutes and 12 seconds. Reading aloud at 130 WPM takes about 7 minutes and 42 seconds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the average reading speed in words per minute (WPM)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most adults read non-fiction silently at 200 to 250 WPM (commonly averaged at 238 WPM), while audiobook narrators typically speak at 150 to 165 WPM."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page-mode="reading">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Audiobook<span>SpeedCalc</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Speed Calculator</a>
+        <a href="libby-loan-speed-calculator.html">Libby Deadline</a>
+        <a href="audible-speed-calculator.html">Audible Planner</a>
+        <a href="playback-speed-calculator.html">Playback Speed</a>
+        <a href="reading-time-calculator.html" aria-current="page">Reading Time</a>
+        <a href="spotify-audiobook-hours-calculator.html">Spotify 15h</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Word Count · Silent Read · Speech Time</span>
+      <h1>Reading Time Calculator</h1>
+      <p class="hero-sub">Enter a word count (or paste your article, chapter, or script below) to calculate exact reading time, read-aloud speaking time, and compare it against audiobook listening speeds.</p>
+    </section>
+
+    <section class="calc-layout" aria-label="Reading time calculator">
+      <div class="card">
+        <h2>Word Count &amp; Reading Pace</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="rt-words">Word Count</label>
+          <input type="number" id="rt-words" min="0" max="5000000" value="5000">
+          <p class="hint">Or paste text below to count words automatically.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rt-text">Paste Text (Optional)</label>
+          <textarea id="rt-text" rows="4" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;" placeholder="Paste an article, essay, or speech here to auto-fill word count..."></textarea>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <div class="speed-header">
+            <label class="field-label" for="rt-wpm" style="margin-bottom:0;">Reading Speed (WPM)</label>
+            <span class="speed-badge" id="rt-wpm-display">238 WPM</span>
+          </div>
+          <input type="range" id="rt-wpm" min="80" max="600" step="2" value="238">
+          <div class="pill-row">
+            <button type="button" class="pill-btn" data-wpm-preset="130">Speaking (130)</button>
+            <button type="button" class="pill-btn" data-wpm-preset="160">Audiobook 1x (160)</button>
+            <button type="button" class="pill-btn active" data-wpm-preset="238">Average (238)</button>
+            <button type="button" class="pill-btn" data-wpm-preset="320">Fast (320)</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>Estimated Read Time</h2>
+        <div class="result-primary">
+          <div class="result-kicker">Silent Reading Time</div>
+          <div class="result-value" id="rt-result-time">21m 1s</div>
+          <p class="hint" style="margin:0;">Estimated pages (~275 words/page): <strong id="rt-pages">18.2 pages</strong></p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Read Aloud (130 WPM)</div>
+            <div class="stat-num" id="rt-aloud-time">38m 28s</div>
+          </div>
+          <div class="stat-tile good">
+            <div class="stat-label">Audiobook 1.5x (240 WPM)</div>
+            <div class="stat-num" id="rt-audio-15x">20m 50s</div>
+          </div>
+        </div>
+
+        <div class="listener-cta" data-affiliate-slot="audible-trial">
+          <div class="listener-cta-text">
+            <strong>Prefer listening instead of reading?</strong>
+            Turn long books into audio with a 30-day Audible free trial.
+          </div>
+          <a class="btn btn-secondary" href="https://www.audible.com/ep/FreeTrial" target="_blank" rel="sponsored noopener noreferrer">Try Audible Free</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-section card">
+      <h2 class="section-title">Quick Reading Time Reference Chart</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Word Count</th>
+              <th>Slow (150 WPM)</th>
+              <th>Average (238 WPM)</th>
+              <th>Fast (320 WPM)</th>
+              <th>Speaking (130 WPM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>500 words</td><td>3m 20s</td><td>2m 6s</td><td>1m 34s</td><td>3m 51s</td></tr>
+            <tr><td>1,000 words</td><td>6m 40s</td><td>4m 12s</td><td>3m 8s</td><td>7m 42s</td></tr>
+            <tr><td>2,500 words</td><td>16m 40s</td><td>10m 30s</td><td>7m 49s</td><td>19m 14s</td></tr>
+            <tr><td>5,000 words</td><td>33m 20s</td><td>21m 1s</td><td>15m 38s</td><td>38m 28s</td></tr>
+            <tr><td>10,000 words</td><td>1h 6m</td><td>42m 1s</td><td>31m 15s</td><td>1h 16m</td></tr>
+            <tr><td>80,000 words (Novel)</td><td>8h 53m</td><td>5h 36m</td><td>4h 10m</td><td>10h 15m</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section card faq-list">
+      <h2 class="section-title">Reading Time Formula &amp; FAQ</h2>
+      <p>The read time calculator divides your total word count by your reading speed in words per minute (WPM): <code>Minutes = Word Count &divide; WPM</code>.</p>
+      <details open>
+        <summary>How long does it take to read 1,000 words?</summary>
+        <p>At an average adult silent reading speed of <strong>238 WPM</strong>, 1,000 words take about <strong>4 minutes and 12 seconds</strong>. Speaking aloud at 130 WPM takes about 7 minutes and 42 seconds.</p>
+      </details>
+      <details>
+        <summary>Is listening to an audiobook at 1.5x faster than reading?</summary>
+        <p>Most audiobook narrators speak at roughly <strong>155–165 WPM</strong>. At 1.5x speed (~240 WPM), listening matches the average adult silent reading pace of 238 WPM.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>AudiobookSpeedCalc</strong> — Privacy-first browser tools.</div>
+      <div class="footer-links">
+        <a href="index.html">Speed Calculator</a>
+        <a href="audiobook-percentage-calculator.html">% Progress</a>
+        <a href="1-5x-speed-calculator.html">1.5x Chart</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
