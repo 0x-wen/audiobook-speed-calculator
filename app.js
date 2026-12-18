@@ -9,6 +9,33 @@
     }
   }
 
+  function initMobileNav() {
+    const headerInner = document.querySelector(".header-inner");
+    const nav = document.querySelector(".main-nav");
+    if (!headerInner || !nav || headerInner.querySelector(".nav-toggle")) return;
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "nav-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Toggle navigation menu");
+    toggle.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span>';
+
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    nav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    headerInner.insertBefore(toggle, nav);
+  }
+
   function bindGlobalAnalyticsAndCopy(mode) {
     // 1. 首次真实交互埋点（区分"4秒跳出"与"真用了工具"）
     document.querySelectorAll("main input, main textarea, main select, .pill-btn").forEach((el) => {
@@ -571,6 +598,7 @@
     } else {
       initStandardSpeedCalculator();
     }
+    initMobileNav();
     bindGlobalAnalyticsAndCopy(mode);
   });
 })();
