@@ -290,11 +290,71 @@ input[type="range"] {
 
 /* Results */
 .result-primary {
+  position: relative;
   background: linear-gradient(135deg, #f3f6ff 0%, #eefaf4 100%);
   border: 1px solid #d5e1fb;
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 16px;
+}
+
+.result-value,
+.stat-num,
+.speed-badge {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="number"],
+input[type="text"],
+textarea {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 87, 214, 0.14);
+}
+
+.btn,
+.pill-btn,
+.small-btn {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active,
+.pill-btn:active,
+.small-btn:active {
+  transform: translateY(1px);
+}
+
+.copy-summary-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: 1px solid #cbd7f3;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--primary);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.copy-summary-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.copy-summary-btn.copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .result-kicker {
@@ -538,5 +598,65 @@ tr.highlight-row {
   padding: 8px 14px;
   font-size: 0.86rem;
   white-space: nowrap;
+}
+
+/* Mobile-First Compact Layout */
+@media (max-width: 720px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .main-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 14px;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero {
+    padding: 16px 0 10px;
+  }
+
+  .eyebrow {
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+  }
+
+  h1 {
+    margin-bottom: 6px;
+    font-size: 1.55rem;
+  }
+
+  .hero-sub {
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+
+  .calc-layout {
+    gap: 14px;
+    margin: 12px 0 24px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .field-group {
+    margin-bottom: 14px;
+  }
 }
 

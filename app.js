@@ -1,6 +1,65 @@
 (() => {
   const SPEED_PRESETS = [0.75, 1.0, 1.15, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0];
   const SHELF_KEY = "audiobook_speed_shelf_v1";
+  let hasTrackedInteraction = false;
+
+  function trackEvent(eventName, params = {}) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params);
+    }
+  }
+
+  function bindGlobalAnalyticsAndCopy(mode) {
+    // 1. 首次真实交互埋点（区分"4秒跳出"与"真用了工具"）
+    document.querySelectorAll("main input, main textarea, main select, .pill-btn").forEach((el) => {
+      const evt = el.tagName === "BUTTON" ? "click" : "input";
+      el.addEventListener(evt, () => {
+        if (hasTrackedInteraction) return;
+        hasTrackedInteraction = true;
+        trackEvent("tool_interact", { page_mode: mode });
+      }, { passive: true });
+    });
+
+    // 2. 书架保存 & 联盟点击埋点
+    const saveBtn = document.getElementById("save-book-btn");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => trackEvent("save_shelf", { page_mode: mode }));
+    }
+    document.querySelectorAll('[data-affiliate-slot] a').forEach((a) => {
+      a.addEventListener("click", () => trackEvent("affiliate_click", { page_mode: mode, slot: a.closest('[data-affiliate-slot]')?.getAttribute('data-affiliate-slot') || 'default' }));
+    });
+
+    // 3. 结果卡片一键复制摘要（全站自动注入）
+    const primaryCard = document.querySelector(".result-primary");
+    if (primaryCard && !primaryCard.querySelector(".copy-summary-btn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-summary-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy calculation summary");
+      btn.addEventListener("click", async () => {
+        const kicker = primaryCard.querySelector(".result-kicker")?.textContent?.trim() || "Result";
+        const val = primaryCard.querySelector(".result-value")?.textContent?.trim() || "";
+        const extra = primaryCard.querySelector(".hint")?.textContent?.trim() || "";
+        const speed = document.getElementById("speed-display")?.textContent?.trim();
+        const summary = [speed ? `${speed} |` : "", `${kicker}: ${val}`, extra ? `(${extra})` : "", "— audiobookcalc.com"].filter(Boolean).join(" ");
+        try {
+          await navigator.clipboard.writeText(summary);
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          trackEvent("copy_summary", { page_mode: mode });
+          setTimeout(() => {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+          }, 1800);
+        } catch {
+          btn.textContent = "Failed";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+        }
+      });
+      primaryCard.appendChild(btn);
+    }
+  }
 
   function clampNonNegative(num) {
     const parsed = Number(num);
@@ -512,5 +571,6 @@
     } else {
       initStandardSpeedCalculator();
     }
+    bindGlobalAnalyticsAndCopy(mode);
   });
 })();
